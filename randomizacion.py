@@ -88,6 +88,7 @@ def main():
     plt.title("Mosaico de parches mezclados")
     plt.axis("off")
     plt.tight_layout()
+    plt.imsave("mosaico.png", mosaico) #guardar la imagen
     plt.show()
 
 
