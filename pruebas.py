@@ -119,10 +119,10 @@ def evaluar_todos_los_anclajes(
     }
 
     print(f" Resumen ({R}x{C}, d_real={d}, d_est={d_est}, N={len(resultados)} anclajes) ")
-    print(f"Porcentaje de exito (A_pos == 1.0): {resumen['pct_exito']:.2f}% ({resumen['n_exitos']}/{len(resultados)})")
+    print(f"Porcentaje de exito (A_pos == 1.0): {resumen['pct_exito']:.4f}% ({resumen['n_exitos']}/{len(resultados)})")
     print(f"A_pos: media: {resumen['a_pos_media']:.4f} | min: {resumen['a_pos_min']:.4f} | max: {resumen['a_pos_max']:.4f}")
     print(f"A_adj: media: {resumen['a_adj_media']:.4f} | min: {resumen['a_adj_min']:.4f} | max: {resumen['a_adj_max']:.4f}")
-    print(f"Tiempo:  pre: {t_pre:.3f}s | total {len(resultados)} anclajes: {t_ensamble_total:.3f}s | prom: {resumen['tiempo_promedio_anclaje_s']:.4f}s")
+    print(f"Tiempo:  pre: {t_pre:.4f}s | total {len(resultados)} anclajes: {t_ensamble_total:.4f}s | prom: {resumen['tiempo_promedio_anclaje_s']:.4f}s")
 
     # Peores casos
     peores = sorted(resultados, key=lambda x: (x["a_pos"], x["a_adj"]))[:5]
@@ -143,9 +143,9 @@ def diagnosticar_calidad_hv(H, V, P_GT):
 
     for r in range(R):
         for c in range(C - 1):
-            a, b = int(P_GT[r, c]), int(P_GT[r, c + 1])
-            orden = np.argsort(H[a])
-            rank = int(np.where(orden == b)[0][0])
+            a, b = int(P_GT[r, c]), int(P_GT[r, c + 1]) 
+            orden = np.argsort(H[a]) # se ordena los indices de menor a mayor costo del parche a
+            rank = int(np.where(orden == b)[0][0]) # indice donde aparece el vecino real b
             ranks_h.append(rank)
 
     for r in range(R - 1):
@@ -154,7 +154,7 @@ def diagnosticar_calidad_hv(H, V, P_GT):
             orden = np.argsort(V[a])
             rank = int(np.where(orden == b)[0][0])
             ranks_v.append(rank)
-
+    # calculos estadisticos
     ranks = np.array(ranks_h + ranks_v)
     top1 = np.mean(ranks == 0) * 100
     top3 = np.mean(ranks < 3) * 100
@@ -164,14 +164,14 @@ def diagnosticar_calidad_hv(H, V, P_GT):
 
 if __name__ == "__main__":
     
-
+    # Pruebas generales, es posible cambiar las imagenes, d,  R, C y la semilla
     print("Imagen: 2")
 
     P_GT, H, V = evaluar_todos_los_anclajes(
         ruta_imagen="imagen_2_8bits.png",
-        R=4,
-        C=9,
-        d=3,
+        R=8,
+        C=8,
+        d=5,
         semilla=42,
         ensamblador_fn=ensamblador,
     )
@@ -179,9 +179,9 @@ if __name__ == "__main__":
     print("Imagen: 3")
     P_GT, H, V = evaluar_todos_los_anclajes(
         ruta_imagen="imagen_3_8bits.png",
-        R=4,
+        R=9,
         C=9,
-        d=3,
+        d=5,
         semilla=42,
         ensamblador_fn=ensamblador,
     )
@@ -189,9 +189,9 @@ if __name__ == "__main__":
     print("Imagen: 4")
     P_GT, H, V = evaluar_todos_los_anclajes(
         ruta_imagen="imagen_4_8bits.png",
-        R=4,
+        R=9,
         C=9,
-        d=3,
+        d=5,
         semilla=42,
         ensamblador_fn=ensamblador,
     )
@@ -199,9 +199,9 @@ if __name__ == "__main__":
     print("Imagen: 5")
     P_GT, H, V = evaluar_todos_los_anclajes(
         ruta_imagen="imagen_5_8bits.png",
-        R=4,
+        R=9,
         C=9,
-        d=3,
+        d=5,
         semilla=42,
         ensamblador_fn=ensamblador,
     )

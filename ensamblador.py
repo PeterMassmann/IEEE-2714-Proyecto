@@ -4,7 +4,7 @@ import numpy as np
 import cv2
 import matplotlib.pyplot as plt
 import scipy
-from utils import best_dupla, es_mutuo, cerrar_canvas, normalizar_matrices, cambio_piezas, e_total, probar_des
+from utils import best_dupla, es_mutuo, cerrar_canvas, normalizar_matrices, cambio_piezas,  e_total, probar_des
 
 
 

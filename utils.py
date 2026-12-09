@@ -220,9 +220,9 @@ def probar_des(canvas, R, C, H, V, rs, cs, rt, ct, max_shift=1):
                     if 0 <= nc < C:
                         base[nr, nc] = int(canvas[r, c])
 
-            # Quitar klaje si quedó en otra celda para no duplicarlo
+            # Quitar klaje si quedo en otra celda para no duplicarlo
             base[base == klaje] = -1
-            # Forzar el ancla obligatoria en su posición destino (rt, ct)
+            # Forzar el ancla obligatoria a la posicion destino (rt, ct)
             base[rt, ct] = klaje
 
             cand = cerrar_canvas(base, R, C, H, V)
